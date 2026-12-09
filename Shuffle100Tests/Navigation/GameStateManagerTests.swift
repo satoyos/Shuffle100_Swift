@@ -43,6 +43,21 @@ final class GameStateManagerTests: XCTestCase {
     )
   }
 
+  func test_startGameIfNeeded_preservesProgressAfterFirstStart() {
+    let manager = makeManager(mode: .normal, strategy: NormalGameStrategy())
+    XCTAssertFalse(manager.hasStarted)
+
+    manager.startGameIfNeeded()
+    XCTAssertTrue(manager.hasStarted)
+    manager.baseViewModel.playerFinishedAction?()
+    let phaseAfterJoka = manager.phase
+    XCTAssertNotEqual(phaseAfterJoka, .joka)
+
+    manager.startGameIfNeeded()
+    XCTAssertEqual(manager.phase, phaseAfterJoka)
+    XCTAssertEqual(manager.poemSupplier.currentIndex, 1)
+  }
+
   // MARK: - Normal Mode
 
   func test_normal_initialPhaseIsJoka() {

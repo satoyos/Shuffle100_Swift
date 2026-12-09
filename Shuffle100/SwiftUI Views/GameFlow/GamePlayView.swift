@@ -5,7 +5,7 @@
 //  各ゲームモードの読み上げ画面。
 //  GameStateManager を @StateObject で保持し、RecitePoemBaseView を表示する。
 //  序歌の再生開始はナビゲーション遷移アニメーションが完了してから行いたいため、
-//  onAppear 内で短い遅延 (旧 CATransaction.setCompletionBlock の代替) の後に開始する。
+//  画面の .task 内で短い遅延の後に開始する。
 //
 
 import SwiftUI
@@ -33,7 +33,6 @@ struct GamePlayView: View {
       gameStateManager.onOpenSettings = { [weak router] in
         router?.presentSheet(.reciteSettings)
       }
-
     }
     .task { @MainActor in
       guard !gameStateManager.hasStarted else { return }

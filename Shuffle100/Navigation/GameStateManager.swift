@@ -105,7 +105,7 @@ final class GameStateManager: ObservableObject {
   // MARK: - Game Lifecycle
 
   /// ゲーム開始: 序歌を再生する。
-  /// GamePlayView の .onAppear から呼ばれる想定。
+  /// 初回は startGameIfNeeded()、感想戦は startPostMortem() から呼ぶ。
   func startGame() {
     hasStarted = true
     phase = .joka
