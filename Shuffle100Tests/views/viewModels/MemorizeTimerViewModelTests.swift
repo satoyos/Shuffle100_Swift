@@ -51,14 +51,25 @@ final class MemorizeTimerViewModelTests: XCTestCase {
 
     func testWhenTimeGetsOverPreparedClosureExecuted() {
         // given
-        var isCalled = false
-        let givenAction = { isCalled = true }
+        var callCount = 0
+        let givenAction = { callCount += 1 }
         let viewModel = MemorizeTimer.ViewModel(totalSec: 2, actionTimeOver: givenAction)
-        XCTAssertFalse(isCalled)
+        XCTAssertEqual(callCount, 0)
         // when: simulate timer ticks (2 -> 1, 1 -> 0 = "0:00")
         viewModel.timeViewModel.tick()
         viewModel.timeViewModel.tick()
         // then
-        XCTAssertTrue(isCalled)
+        XCTAssertEqual(callCount, 1)
+    }
+
+    func testViewModelIsReleasedWhileTimerIsRunning() {
+        var viewModel: MemorizeTimer.ViewModel? = .init(minutes: 3)
+      weak let releasedViewModel = viewModel
+        viewModel?.buttonViewModel.input.playButtonTapped.send()
+        XCTAssertEqual(viewModel?.timeViewModel.isTimerScheduled, true)
+
+        viewModel = nil
+
+        XCTAssertNil(releasedViewModel)
     }
 }

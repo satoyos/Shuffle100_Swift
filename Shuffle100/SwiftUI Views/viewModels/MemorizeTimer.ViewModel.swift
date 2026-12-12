@@ -38,8 +38,8 @@ extension MemorizeTimer {
       self.buttonViewModel = .init(type: .play)
       self.actionAfterGameStartAnnounse = completion
       super.init()
-      self.action2minLeft = action2minLeft ?? announce2minutesLeft
-      self.actionTimeOver = actionTimeOver ?? announceMemorizeTimeIsOver
+      self.action2minLeft = action2minLeft ?? { [weak self] in self?.announce2minutesLeft() }
+      self.actionTimeOver = actionTimeOver ?? { [weak self] in self?.announceMemorizeTimeIsOver() }
       buildDataFlow()
     }
     

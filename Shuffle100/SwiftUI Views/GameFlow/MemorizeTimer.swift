@@ -8,10 +8,10 @@
 import SwiftUI
 
 struct MemorizeTimer {
-  @ObservedObject private var viewModel: ViewModel
+  @StateObject private var viewModel: ViewModel
 
-  init(viewModel: ViewModel) {
-    self.viewModel = viewModel
+  init(viewModel: @autoclosure @escaping () -> ViewModel) {
+    _viewModel = StateObject(wrappedValue: viewModel())
   }
 }
 

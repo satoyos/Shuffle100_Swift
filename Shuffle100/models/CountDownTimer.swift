@@ -37,13 +37,12 @@ class CountDownTimer: ObservableObject {
   }
 
   func tick() {
-    remainTime -= interval
+    remainTime = max(0, remainTime - interval)
     if isRunning == false {
       isRunning = true
     }
     if remainTime <= 0 {
       isRunning = false
-      remainTime = 0.0
       stopAndEraseTimer()
     }
   }
