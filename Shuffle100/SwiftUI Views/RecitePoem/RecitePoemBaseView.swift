@@ -36,10 +36,6 @@ extension RecitePoemBaseView: View {
               .frame(height: geo.safeAreaInsets.bottom)
           }
           .ignoresSafeArea()
-          .onAppear {
-            // 画面サイズをViewModelに設定
-            viewModel.screenWidth = geometry.size.width
-          }
         }
 
         Color(.systemBackground)
@@ -73,7 +69,11 @@ extension RecitePoemBaseView: View {
           )
           .frame(width: geometry.size.width, height: geometry.size.height)
           .offset(x: viewModel.output.slideOffset)
+          .clipped()
         }
+      }
+      .onChange(of: geometry.size.width, initial: true) { _, width in
+        viewModel.updateScreenWidth(width)
       }
     }
     .navigationBarHidden(true)

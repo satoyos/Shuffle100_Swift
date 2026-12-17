@@ -39,7 +39,8 @@ final class RecitePoemBaseViewModel: ViewModelObject {
   internal let settings: Settings
 
   // Screen size for animations
-  var screenWidth: CGFloat = 0
+  private(set) var screenWidth: CGFloat = 0
+  private var slideCompletionTask: Task<Void, Never>?
 
   // Actions set by Coordinator
   var playerFinishedAction: (() -> Void)?
@@ -99,6 +100,7 @@ final class RecitePoemBaseViewModel: ViewModelObject {
     input.slideAnimation
       .sink { [weak self] screenWidth in
         guard let self = self else { return }
+        self.finishSlideAnimation()
         self.output.showingSlideCard = true
         self.output.slideOffset = screenWidth
 
@@ -106,13 +108,32 @@ final class RecitePoemBaseViewModel: ViewModelObject {
           self.output.slideOffset = 0
         }
 
-        Task { @MainActor in
-          try? await Task.sleep(nanoseconds: UInt64(self.settings.kamiShimoInterval * 1_000_000_000))
-          self.output.currentViewIndex += 1
-          self.output.showingSlideCard = false
+        let duration = self.settings.kamiShimoInterval
+        self.slideCompletionTask = Task { @MainActor [weak self] in
+          try? await Task.sleep(nanoseconds: UInt64(duration * 1_000_000_000))
+          guard !Task.isCancelled else { return }
+          self?.finishSlideAnimation()
         }
       }
       .store(in: &cancellables)
+  }
+
+  func updateScreenWidth(_ width: CGFloat) {
+    guard screenWidth != width else { return }
+    screenWidth = width
+
+    // 表示幅が変わったら、移動中の札の表示を完了する。
+    withTransaction(Transaction(animation: nil)) {
+      finishSlideAnimation()
+    }
+  }
+
+  private func finishSlideAnimation() {
+    slideCompletionTask?.cancel()
+    slideCompletionTask = nil
+    guard output.showingSlideCard else { return }
+    output.currentViewIndex += 1
+    output.showingSlideCard = false
   }
 
   // MARK: - Public Methods
@@ -215,6 +236,7 @@ final class RecitePoemBaseViewModel: ViewModelObject {
   // MARK: - Cleanup
 
   deinit {
+    slideCompletionTask?.cancel()
     cancellables.removeAll()
   }
 }

@@ -113,7 +113,7 @@ final class RecitePoemBaseViewModelTests: XCTestCase {
   func test_kamiShimoInterval_isUsedInSlideAnimation() throws {
     testSettings.kamiShimoInterval = 2.0
     let customViewModel = RecitePoemBaseViewModel(settings: testSettings)
-    customViewModel.screenWidth = 375.0
+    customViewModel.updateScreenWidth(375.0)
 
     // The interval is used in the animation duration
     XCTAssertEqual(customViewModel.settings.kamiShimoInterval, 2.0)

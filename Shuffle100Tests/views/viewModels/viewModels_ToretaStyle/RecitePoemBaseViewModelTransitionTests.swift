@@ -69,7 +69,7 @@ final class RecitePoemBaseViewModelTransitionTests: XCTestCase {
   }
 
   func test_slideIntoShimo_triggersSlideAnimation_whenScreenWidthSet() throws {
-    viewModel.screenWidth = 375.0
+    viewModel.updateScreenWidth(375.0)
 
     viewModel.slideIntoShimo(number: 15, at: 2, total: 7)
 
@@ -77,7 +77,7 @@ final class RecitePoemBaseViewModelTransitionTests: XCTestCase {
   }
 
   func test_slideIntoShimo_doesNotTriggerSlideAnimation_whenScreenWidthZero() throws {
-    viewModel.screenWidth = 0
+    viewModel.updateScreenWidth(0)
     var slideCardChanged = false
 
     viewModel.output.$showingSlideCard
@@ -103,19 +103,24 @@ final class RecitePoemBaseViewModelTransitionTests: XCTestCase {
   }
 
   func test_slideBackToKami_triggersSlideAnimation_whenScreenWidthSet() throws {
-    viewModel.screenWidth = 375.0
+    viewModel.updateScreenWidth(375.0)
 
     viewModel.slideBackToKami(number: 33, at: 4, total: 8)
 
     XCTAssertTrue(viewModel.output.showingSlideCard)
   }
 
-  func test_slideBackToKami_triggersReverseSlideAnimation() throws {
-    viewModel.screenWidth = 375.0
+  func test_slideBackToKami_usesUpdatedWidthAfterResize() throws {
+    viewModel.updateScreenWidth(375.0)
+    viewModel.slideIntoShimo(number: 33, at: 4, total: 8)
+    viewModel.updateScreenWidth(600.0)
 
-    // slideAnimation の sink は同期的に走り、最初に slideOffset を -375 に設定し、
+    XCTAssertFalse(viewModel.output.showingSlideCard)
+    XCTAssertEqual(viewModel.output.currentViewIndex, 1)
+
+    // slideAnimation の sink は同期的に走り、最初に slideOffset を -600 に設定し、
     // 続けて withAnimation で 0 に戻す（setter は同期）。dropFirst() で初期値を
-    // 落として、最初に流れてくる -375 を捕まえる。
+    // 落として、最初に流れてくる -600 を捕まえる。
     var firstValue: CGFloat?
     viewModel.output.$slideOffset
       .dropFirst()
@@ -128,11 +133,12 @@ final class RecitePoemBaseViewModelTransitionTests: XCTestCase {
 
     viewModel.slideBackToKami(number: 33, at: 4, total: 8)
 
-    XCTAssertEqual(firstValue, -375.0, "Initial slideOffset should be negative (left side)")
+    XCTAssertEqual(firstValue, -600.0)
+    XCTAssertTrue(viewModel.output.showingSlideCard)
   }
 
   func test_slideBackToKami_doesNotTriggerSlideAnimation_whenScreenWidthZero() throws {
-    viewModel.screenWidth = 0
+    viewModel.updateScreenWidth(0)
     var slideCardChanged = false
 
     viewModel.output.$showingSlideCard
