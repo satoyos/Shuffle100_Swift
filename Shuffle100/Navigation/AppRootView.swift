@@ -64,11 +64,23 @@ struct AppRootView: View {
   @EnvironmentObject var router: AppRouter
 
   var body: some View {
-    NavigationStack(path: $router.path) {
-      HomeView()
-        .navigationDestination(for: AppRoute.self) { route in
-          destination(for: route)
-        }
+    VStack(spacing: 0) {
+      if router.path.isEmpty || router.path.last == .poemPicker || router.path.last == .memorizeTimer {
+        Text("百首読み上げ")
+          .font(.caption)
+          .padding(.vertical, 4)
+          .frame(maxWidth: .infinity)
+          .background {
+            Color(uiColor: StandardColor.barTintColor)
+          }
+      }
+
+      NavigationStack(path: $router.path) {
+        HomeView()
+          .navigationDestination(for: AppRoute.self) { route in
+            destination(for: route)
+          }
+      }
     }
     .sheet(item: $router.sheetRoute) { route in
       sheetContent(for: route)
@@ -86,11 +98,13 @@ struct AppRootView: View {
         completion: { router.pop() }
       ))
       .navigationTitle("暗記時間タイマー")
+      .navigationBarTitleDisplayMode(.inline)
       .standardToolbarBackground()
 
     case .poemPicker:
       PoemPickerView(settings: router.settings)
         .navigationTitle("歌を選ぶ")
+        .navigationBarTitleDisplayMode(.inline)
         .onDisappear { router.saveSettings() }
         .standardToolbarBackground()
 

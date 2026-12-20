@@ -134,20 +134,9 @@ struct HomeView: View {
       }
     }
     .listStyle(.grouped)
-    .navigationTitle("トップ")           // UITestの app.navigationBars["トップ"] のために保持
+    .navigationTitle("トップ")
     .navigationBarTitleDisplayMode(.inline)
     .toolbar {
-      // 「百首読み上げ」をプロンプト風にタイトル上部に表示
-      ToolbarItem(placement: .principal) {
-        VStack(spacing: 1) {
-          Text("百首読み上げ")
-            .font(.caption)
-            .foregroundStyle(Color.primary)
-          Text("トップ")
-            .font(.headline.bold())
-            .foregroundStyle(Color.primary)
-        }
-      }
       ToolbarItem(placement: .navigationBarLeading) {
         Button {
           router.presentSheet(.reciteSettings)

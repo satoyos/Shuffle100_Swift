@@ -11,18 +11,18 @@ struct RecitePoemHeaderView: View {
   let title: String
   let gearAction: () -> Void
   let exitAction: () -> Void
+  private let iconSize: CGFloat = 20
 
   var body: some View {
     HStack {
       Button(action: gearAction) {
-        Image("gear-520")
-          .renderingMode(.template)
-          .resizable()
-          .frame(width: 32, height: 32)
+        Label("読み上げ設定", systemImage: "gearshape")
+          .labelStyle(.iconOnly)
+          .font(.system(size: iconSize))
           .foregroundColor(iconColor)
       }
       .modifier(HeaderButtonAppearance())
-      .accessibilityLabel("gear")
+      .accessibilityIdentifier("gear")
 
       Spacer()
 
@@ -37,7 +37,7 @@ struct RecitePoemHeaderView: View {
         Image("exit_square")
           .renderingMode(.template)
           .resizable()
-          .frame(width: 27.2, height: 27.2)
+          .frame(width: iconSize, height: iconSize)
           .foregroundColor(iconColor)
       }
       .modifier(HeaderButtonAppearance())

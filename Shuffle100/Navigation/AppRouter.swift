@@ -7,7 +7,7 @@ import SwiftUI
 
 @MainActor
 class AppRouter: ObservableObject {
-  @Published var path = NavigationPath()
+  @Published var path: [AppRoute] = []
   @Published var sheetRoute: SheetRoute? = nil
 
   let settings: Settings
@@ -50,7 +50,7 @@ class AppRouter: ObservableObject {
   }
 
   func popToRoot() {
-    path = NavigationPath()
+    path.removeAll()
   }
 
   func presentSheet(_ route: SheetRoute) {
