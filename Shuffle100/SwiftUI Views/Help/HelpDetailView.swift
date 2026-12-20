@@ -16,6 +16,8 @@ struct HelpDetailView: View {
     HelpWebView(htmlFileName: htmlFileName)
       .navigationTitle(title)
       .navigationBarTitleDisplayMode(.inline)
+      .toolbarBackground(Color(uiColor: StandardColor.barTintColor), for: .navigationBar)
+      .toolbarBackground(.visible, for: .navigationBar)
   }
 }
 

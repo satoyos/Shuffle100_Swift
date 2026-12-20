@@ -37,6 +37,9 @@ struct AspectRatioRootContainer<Content: View>: View {
       let contentWidth = landscape
         ? AspectRatioRootLayout.contentWidth(for: size)
         : size.width
+      // 縦長ではセーフエリア内に表示されるシステムの縦ツールバーも描画する。
+      let leadingInset = landscape ? 0 : geometry.safeAreaInsets.leading
+      let trailingInset = landscape ? 0 : geometry.safeAreaInsets.trailing
 
       ZStack {
         (landscape ? Color.black : Color.clear)
@@ -44,7 +47,11 @@ struct AspectRatioRootContainer<Content: View>: View {
 
         content
           .frame(width: contentWidth, height: size.height)
+          .padding(.leading, leadingInset)
+          .padding(.trailing, trailingInset)
           .clipped()
+          .padding(.leading, -leadingInset)
+          .padding(.trailing, -trailingInset)
           .frame(width: size.width, height: size.height)
       }
     }

@@ -50,11 +50,11 @@ final class HomePage: PageObjectable, WaitInUITest, SkipToWhatsNext {
     }
     
     var gearButton: XCUIElement {
-        app.navigationBars.buttons[A11y.gear].firstMatch
+        app.buttons[A11y.gear].firstMatch
     }
     
     var helpButton: XCUIElement {
-        app.navigationBars.buttons[A11y.help].firstMatch
+        app.buttons[A11y.help].firstMatch
     }
     
     var fakeModeSwitch: XCUIElement {

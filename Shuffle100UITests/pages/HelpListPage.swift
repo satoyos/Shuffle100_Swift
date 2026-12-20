@@ -37,7 +37,11 @@ final class HelpListPage: PageObjectable, WaitInUITest {
         // then
         XCTAssert(app.navigationBars[title].exists)
         // when
-        let button = waitToHittable(for: app.navigationBars.buttons[A11y.title], timeout: timeOutSec * 3)
+        let backButton = app.buttons.matching(NSPredicate(
+          format: "identifier == %@ OR (label == %@ AND identifier != %@)",
+          "BackButton", A11y.title, HomePage.A11y.help
+        )).firstMatch
+        let button = waitToHittable(for: backButton, timeout: timeOutSec * 3)
             // ↑ 初回のWebView読み込み時には結構時間がかかるため、しっかり時間をとる。
         button.tap()
         // then

@@ -29,6 +29,22 @@ class HomeScreenUITest: XCTestCase {
         correctLabelAndCellsExist()
         navBarButtonsExists()
     }
+
+    func test_homeToolbarSheetsReturnToHome() {
+      let closeButton = app.buttons["閉じる"].firstMatch
+
+      let settingsPage = homePage.gotoReciteSettingPage()
+      XCTAssertTrue(settingsPage.pageTitle.waitForExistence(timeout: 5))
+      closeButton.tap()
+      XCTAssertTrue(settingsPage.pageTitle.waitForNonExistence(timeout: 5))
+      XCTAssertTrue(homePage.gearButton.waitForExistence(timeout: 5))
+
+      let helpPage = homePage.gotoHelpListPage()
+      XCTAssertTrue(helpPage.pageTitle.waitForExistence(timeout: 5))
+      closeButton.tap()
+      XCTAssertTrue(helpPage.pageTitle.waitForNonExistence(timeout: 5))
+      XCTAssertTrue(homePage.helpButton.waitForExistence(timeout: 5))
+    }
     
     private func correctLabelAndCellsExist() {
         XCTAssert(homePage.exists)

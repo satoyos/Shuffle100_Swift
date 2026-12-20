@@ -152,24 +152,18 @@ struct HomeView: View {
         Button {
           router.presentSheet(.reciteSettings)
         } label: {
-          Image("gear-520")
-            .resizable()
-            .renderingMode(.template)
-            .frame(width: 32, height: 32)
+          Label("読み上げ設定", systemImage: "gearshape")
+            .labelStyle(.iconOnly)
         }
-        .accessibilityLabel("GearButton")
         .accessibilityIdentifier("GearButton")
       }
       ToolbarItem(placement: .navigationBarTrailing) {
         Button {
           router.presentSheet(.help)
         } label: {
-          Image("question_white")
-            .resizable()
-            .renderingMode(.template)
-            .frame(width: 32, height: 32)
+          Label("ヘルプ", systemImage: "questionmark.circle")
+            .labelStyle(.iconOnly)
         }
-        .accessibilityLabel("HelpButton")
         .accessibilityIdentifier("HelpButton")
       }
     }
